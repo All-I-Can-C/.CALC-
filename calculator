@@ -1,0 +1,10 @@
+#include <stdio.h>
+
+int main(){
+    char operation = '\0';
+
+    scanf("%c", &operation);
+    printf("%c", operation);
+
+    return 0;
+}
