@@ -10,4 +10,4 @@ a special calculator I built in C (using ai to ONLY help with errors not present
 
 ## LOOK HERE \ /\ /\ /\ /
 
-MAKE SURE TO PUT SPACES BETWEEN PARTS OF EQUATIONS: No 2*3 instead 2 * 3
+**MAKE SURE TO PUT SPACES BETWEEN PARTS OF EQUATIONS: No 2*3 instead 2 * 3**
