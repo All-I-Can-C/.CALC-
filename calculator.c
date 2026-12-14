@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
-#include <stdbool.h>
 #include <stdlib.h>
+#include <gtk/gtk.h>
 
 #define Pi 3.14159265358979323846f
 #define E 2.71828182845904523536f
@@ -20,6 +20,7 @@ typedef struct {
 } CustomFunction;
 
 void ERROR(const char *ERROR_TYPE) {
+
     const char *ERROR_TEXT = "Unknown error\n";
     if (strcmp(ERROR_TYPE, "inv op") == 0) {
         ERROR_TEXT = "Invalid operation\n";
@@ -37,8 +38,9 @@ void ERROR(const char *ERROR_TYPE) {
         ERROR_TEXT = "Unmatched parentheses\n";
     }
     printf("ERROR: %s", ERROR_TEXT);
+}
 
-} void print_output(float output, Setting settings[]) {
+void print_output(float output, Setting settings[]) {
     printf(settings[1].value ? "%e\n" : settings[2].value ? "%f\n" : "%g\n", output);
 }
 
@@ -69,13 +71,11 @@ bool parse_value(const char *token, float *last_ans, bool has_x, float x_val, fl
 int split_tokens(char temp[], char *tokens[], int max_tokens) {
     int count = 0;
     char *piece = strtok(temp, " ");
-
     while (piece != NULL && count < max_tokens) {
         tokens[count] = piece;
         count++;
         piece = strtok(NULL, " ");
     }
-
     return count;
 }
 
@@ -236,6 +236,7 @@ bool PEMDAS_classification(char *tokens[], int *count, Setting settings[], float
         char step_results[100][32];
         int step = 0;
         for (int j = 0; j < *count; j++) {
+            printf("token %d is: %s\n", j, tokens[j]);
             bool single_op = false;
             for (int i = 0; i < *count; i++) {
                 if (strcmp(tokens[i], "(") == 0) {
@@ -337,6 +338,7 @@ bool run_expression(char *token_input, bool has_x, float x_val, float *last_ans,
             tokens[i] = formatted_tokens[i];
         }
     }
+    printf("entered PEMDAS\n");
     return PEMDAS_classification(tokens, &count, settings, last_ans);
 }
 
@@ -436,7 +438,9 @@ int main(void) {
                         ERROR("inv for");
                         continue;
                     }
-                    run_expression(funcs[slot].formula, true, x, last_ans_pointer, settings);
+                    char expression[100];
+                    strcpy(expression, funcs[slot].formula);
+                    run_expression(expression, true, x, last_ans_pointer, settings);
                         
                 } if (strcmp(functions_input, "delete") == 0) {
                     char function_name[15];
